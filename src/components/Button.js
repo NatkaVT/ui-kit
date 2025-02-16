@@ -12,7 +12,7 @@ const Button = ({
   hover = false,
   pressed = false
 }) => {
-  const className = `${styles.button} ${styles[variant]} ${hover ? styles.hover : ''} ${pressed ? styles.pressed : ''} `;
+  const className = `${styles.button} ${styles[variant]} ${hover ? styles.hover : ''} ${pressed ? styles.pressed : ''}`;
 
   return (
     <button 
