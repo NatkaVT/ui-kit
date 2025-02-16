@@ -1,0 +1,13 @@
+.checkbox {
+    display: flex;
+    gap: 20px;
+
+}
+
+.checkbox input{
+    accent-color: #00AE1C;
+    color:var(--background-color);
+    background-color: var(--background-color);
+}
+
+
