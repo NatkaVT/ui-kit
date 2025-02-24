@@ -50,10 +50,9 @@ const Inputs = ({
                     onChange={handleNameChange}
                     disabled={disabled}
                     placeholder="Enter your username"
-                    className={`${styles.input} ${nameError ? styles.error : ''} ${active ? styles.active : ''}`}
+                    className={`${styles.input} ${active ? styles.active : ''} ${nameError ? styles.error : ''} `}
                 />
                 </div>
-                
                 {nameError && <span className={styles.errorMessage}>{nameError}</span>}
             </div>
 
@@ -65,10 +64,10 @@ const Inputs = ({
                         value={password}
                         onChange={handlePasswordChange}
                         placeholder="Enter your password"
-                        className={`${styles.input} ${passwordError ? styles.error : ''} ${active ? styles.active : ''}`}
+                        className={`${styles.input} ${active ? styles.active : ''} ${passwordError ? styles.error : ''} `}
                         disabled={disabled}
                     />
-                    <span className="icon-eye" onClick={disabled ? null : handleShowPassword}><FontAwesomeIcon icon={faRegularEye} /></span>
+                    <span className={styles.iconEye} onClick={disabled ? null : handleShowPassword}><FontAwesomeIcon icon={faRegularEye} /></span>
                 </div>
                 {passwordError && <span className={styles.errorMessage}>{passwordError}</span>}
             </div>

@@ -1,12 +1,26 @@
 import React from 'react';
 import ColorPicker from '../components/ColorPicker';
+import { ThemeProvider, useTheme } from '../components/ThemeProvider';
 
 export default {
     title: 'Components/ColorPicker',
     component: ColorPicker,
 };
 
-const Template = (args) => <ColorPicker {...args} />;
+const ThemeSwitcher = () => {
+    const { theme, toggleTheme } = useTheme();
+    return <button onClick={toggleTheme}>{theme === 'light' ? 'Dark' : 'Light'}</button>;
+};
+
+
+const Template = (args) => (
+    <ThemeProvider>
+        <div style={{paddingBottom: 10}}>
+            <ThemeSwitcher />
+        </div>
+        <ColorPicker {...args} />
+    </ThemeProvider>
+);
 
 export const Default = Template.bind({});
 Default.args = {

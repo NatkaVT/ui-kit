@@ -1,5 +1,7 @@
 import React from "react";
 import Icon from '../components/Icon';
+import { ThemeProvider, useTheme } from '../components/ThemeProvider';
+
 
 
 export default {
@@ -7,5 +9,17 @@ export default {
     component: Icon,
 };
 
-const Template = (args) => <Icon {...args}/>;
+const ThemeSwitcher = () => {
+    const { theme, toggleTheme } = useTheme();
+    return <button onClick={toggleTheme}>{theme === 'light' ? 'Dark' : 'Light'}</button>;
+};
+
+const Template = (args) =>(
+    <ThemeProvider>
+        <div style={{paddingBottom: 20}}>
+            <ThemeSwitcher />
+        </div>
+        <Icon {...args} />
+    </ThemeProvider>
+);
 export const Default = Template.bind({});
