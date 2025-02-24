@@ -1,12 +1,26 @@
 import React from "react";
 import Modal from "../components/Modal";
+import { ThemeProvider, useTheme } from '../components/ThemeProvider';
+
 
 export default {
     title: "Components/Modal",
     component: Modal,
 };
 
-const Template = (args) => <Modal {...args} />;
+const ThemeSwitcher = () => {
+    const { theme, toggleTheme } = useTheme();
+    return <button onClick={toggleTheme}>{theme === 'light' ? 'Dark' : 'Light'}</button>;
+};
+
+const Template = (args) => (
+    <ThemeProvider>
+        <div style={{paddingBottom: 20}}>
+            <ThemeSwitcher />
+        </div>
+        <Modal {...args} />
+    </ThemeProvider>
+);
 
 export const Default = Template.bind({});
 Default.args = {

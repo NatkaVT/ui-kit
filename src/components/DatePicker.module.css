@@ -20,7 +20,7 @@
     color: var(--text-color);
     padding: 10px;
     background-color: var(--background-color);
-    --rdp-accent-color: #323749;
+    --rdp-accent-color: var(--text-color);
     --rdp-day-width: 35px;
     --rdp-day-height: 30px;
     --rdp-day_button-width: 30px;

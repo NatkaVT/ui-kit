@@ -130,8 +130,6 @@ function App() {
         </div>
       </div>
 
-      
-
       <div className='icon-element app-element'>
         <Icon />
       </div>

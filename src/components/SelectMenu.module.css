@@ -3,6 +3,7 @@
     display: grid;
     width: 90px;
     cursor: pointer;
+    background-color: var(--background-color);
 }
 
 label {

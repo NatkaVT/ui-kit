@@ -1,10 +1,17 @@
 import React, {useState} from "react";
 import Toast from "../components/Toast";
+import { ThemeProvider, useTheme } from '../components/ThemeProvider';
+
 
 export default {
     title: 'Components/Toast',
     component: Toast,
-}
+};
+
+const ThemeSwitcher = () => {
+    const { theme, toggleTheme } = useTheme();
+    return <button onClick={toggleTheme}>{theme === 'light' ? 'Dark' : 'Light'}</button>;
+};
 
 const Template = (args) => {
     const [isVisible, setIsVisible] = useState(true);
@@ -14,9 +21,12 @@ const Template = (args) => {
     };
 
     return (
-        <div>
+        <ThemeProvider>
+            <div style={{paddingBottom: 20}}>
+                <ThemeSwitcher />
+            </div>
             <Toast {...args} isVisible={isVisible} onClose={handleClose}/>
-        </div>
+        </ThemeProvider>
     );
 };
 export const Default = Template.bind({});

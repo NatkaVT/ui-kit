@@ -1,5 +1,7 @@
 import React from "react";
 import TextArea from "../components/TextArea";
+import { ThemeProvider, useTheme } from '../components/ThemeProvider';
+
 
 export default {
     title: "Components/TextArea",
@@ -12,7 +14,19 @@ export default {
     },
 };
 
-const Template = (args) => <TextArea {...args} />;
+const ThemeSwitcher = () => {
+    const { theme, toggleTheme } = useTheme();
+    return <button onClick={toggleTheme}>{theme === 'light' ? 'Dark' : 'Light'}</button>;
+};
+
+const Template = (args) => (
+    <ThemeProvider>
+        <div style={{paddingBottom: 20}}>
+            <ThemeSwitcher />
+        </div>
+        <TextArea {...args} />
+    </ThemeProvider>
+);
 
 export const Default = Template.bind({});
 Default.args = {

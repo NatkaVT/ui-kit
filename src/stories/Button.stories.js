@@ -1,5 +1,6 @@
 import React from "react";
 import Button from '../components/Button';
+import { ThemeProvider, useTheme } from '../components/ThemeProvider';
 
 export default {
     component: Button,
@@ -15,7 +16,21 @@ export default {
     },
 };
 
-const Template = (args) => <Button {...args} />;
+const ThemeSwitcher = () => {
+    const { theme, toggleTheme } = useTheme();
+    return <button onClick={toggleTheme}>{theme === 'light' ? 'Dark' : 'Light'}</button>;
+};
+
+
+const Template = (args) => (
+    <ThemeProvider>
+        <div style={{paddingBottom: 20}}>
+            <ThemeSwitcher />
+        </div>
+        <Button {...args} />
+    </ThemeProvider>
+);
+
 export const Primary = Template.bind({});
 Primary.args = {
     children: 'Button',

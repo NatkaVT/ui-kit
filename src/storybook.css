@@ -1,0 +1,13 @@
+:root {
+  --text-color: #323749;
+  --background-color: #FFFFFF;
+  --hover-color: #EFEFEF;
+  --active-color: #E0E0E0;
+}
+
+[data-theme="dark"] {
+  --text-color: #FFFFFF;
+  --background-color: #323749;
+  --hover-color: #7B7F82;
+  --active-color: #5A5C5E;
+}
